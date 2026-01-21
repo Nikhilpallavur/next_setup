@@ -1,0 +1,58 @@
+/* ===========================
+   BASE (LIGHT MODE DEFAULT)
+   =========================== */
+:root {
+  --bg: #fefcf6;
+  --bg-secondary: #fef9ef;
+
+  --text-primary: #000000;
+  --text-secondary: #9b959b;
+
+  --card-bg: #ffffff;
+  --border-color: #e5e5e5;
+
+  --button-bg: #22222250;
+  --button-text: #000000;
+
+  --accent: #409bf9;
+}
+
+/* ===========================
+   SYSTEM DARK MODE
+   =========================== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --bg-secondary: #030303;
+
+    --text-primary: #ffffff;
+    --text-secondary: #7f817d;
+
+    --card-bg: #030303;
+    --border-color: #222222;
+
+    --button-bg: #22222250;
+    --button-text: #ffffff;
+
+    --accent: #52b075;
+  }
+}
+
+/* ===========================
+   MANUAL DARK MODE OVERRIDE
+   =========================== */
+.dark {
+  --bg: #000000;
+  --bg-secondary: #030303;
+
+  --text-primary: #ffffff;
+  --text-secondary: #7f817d;
+
+  --card-bg: #030303;
+  --border-color: #222222;
+
+  --button-bg: #22222250;
+  --button-text: #ffffff;
+
+  --accent: #52b075;
+}
