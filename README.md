@@ -1,36 +1,241 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next setup
+
+A modern, scalable, and production-ready web application built with **Next.js App Router**, **Tailwind CSS**, and **TanStack Query**, following industry-standard architecture and best practices.
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS (Design Tokens + Dark Mode)
+- **Data Fetching:** @tanstack/react-query
+- **State Management:** React Query (server state)
+- **Error Handling:** React Error Boundaries + Next.js `error.tsx`
+- **Code Quality:** ESLint + Prettier
+- **Git Hooks:** Husky + lint-staged
+- **Package Manager:** pnpm
+
+---
+
+## Project Structure
+
+```txt
+src/
+├── app/
+│   ├── layout.tsx          # Root layout (Server Component)
+│   ├── page.tsx            # Home page
+│   ├── error.tsx           # Server-side error boundary
+│
+├── components/
+│   ├── ui/                 # Button, Card, Text, Image, etc.
+│   ├── layout/             # Header, Footer
+│   └── system/             # Global ErrorBoundary
+│
+├── providers/
+│   └── AppProviders.tsx    # React Query + ErrorBoundary (Client)
+│
+├── hooks/
+│   ├── useUserProfile.ts
+│   └── useUpdateProfile.ts
+│
+├── services/
+│   ├── user.service.ts
+│   └── external.service.ts
+│
+├── lib/
+│   ├── api.ts              # API fetch wrapper (auth + refresh)
+│   ├── auth.ts             # Token helpers
+│   ├── queryClient.ts      # React Query config
+│   └── constants.ts
+│
+├── styles/
+│   └── theme.css           # CSS variables (light/dark)
+│
+├── types/
+│   └── user.ts
+```
+
+---
+
+## Design System
+
+### Tailwind Tokens
+
+All spacing, colors, fonts, and shadows are centralized using **design tokens**.
+
+Examples:
+
+```tsx
+px - button - x - md;
+py - card - y - lg;
+bg - card;
+text - text - secondary;
+```
+
+This ensures:
+
+- Consistent UI
+- Easy theming
+- Zero magic numbers
+
+---
+
+## Dark / Light Mode
+
+- Uses `darkMode: "class"`
+- Controlled via CSS variables
+- Supports:
+  - System theme
+  - Manual toggle
+
+- Component-level overrides supported
+
+---
+
+## API Architecture
+
+### `apiFetch` features:
+
+- Base URL support
+- Access & refresh token handling
+- Automatic retry on `401`
+- Silent token refresh
+- Redirect to login on refresh failure
+- External API support (no auth, no base URL)
+
+### Example:
+
+```ts
+apiFetch<User>({
+  endpoint: "/user/profile",
+});
+
+apiFetch<Data>({
+  url: "https://external.api.com/data",
+  auth: false,
+});
+```
+
+---
+
+## Data Fetching (React Query)
+
+- Server state handled by **TanStack Query**
+- Global caching & retry rules
+- Integrated with Error Boundaries
+
+### Example:
+
+```ts
+useQuery({
+  queryKey: ["user-profile"],
+  queryFn: getUserProfile,
+});
+```
+
+---
+
+## Error Handling Strategy
+
+### Layers:
+
+| Layer           | Handles                      |
+| --------------- | ---------------------------- |
+| `apiFetch`      | Network, auth, server errors |
+| React Query     | Server state errors          |
+| ErrorBoundary   | Client render & async errors |
+| `app/error.tsx` | Server component errors      |
+
+### Global Error Boundary
+
+- Catches React Query errors
+- Displays user-friendly fallback UI
+- Ready for Sentry / monitoring integration
+
+---
+
+## Git Hooks (Husky)
+
+### Pre-commit checks:
+
+- ESLint (`--fix`)
+- Prettier formatting
+- Runs only on staged files
+
+### Files:
+
+```
+.husky/pre-commit
+.lintstagedrc.json
+```
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### Install dependencies
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Run development server
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Lint the project
 
-## Learn More
+```bash
+pnpm lint
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```json
+{
+  "dev": "next dev",
+  "build": "next build",
+  "start": "next start",
+  "lint": "eslint src --fix",
+  "prepare": "husky install"
+}
+```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Best Practices Followed
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Server Components by default
+- Client Components only where required
+- Centralized API logic
+- Typed services & hooks
+- No prop drilling
+- No global mutable state
+- Commercial-grade error handling
+- Scalable folder structure
+
+---
+
+## Security Notes
+
+- Token refresh handled silently
+- No user sees raw `401` errors
+- Ready for migration to httpOnly cookies
+- SSR-safe architecture
+
+---
+
+## Future Enhancements
+
+- Authentication pages
+- Protected routes
+- Optimistic UI updates
+- Offline support
+- API versioning
+- Monitoring (Sentry)
+- CI/CD pipelines
