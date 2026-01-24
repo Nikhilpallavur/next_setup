@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+
+# Package Manager Lock Files - DO NOT COMMIT THESE
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+bun.lockb
+shrinkwrap.yaml
