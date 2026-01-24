@@ -1,19 +1,14 @@
 "use client";
 
-import { Footer, Header } from "@/components/layout";
+import { Footer, Header, Section } from "@/components/layout";
 import { Button, Card, Image, Text } from "@/components/ui";
 
-import { useUserProfile } from "@/hooks/useUserProfile";
 import { useQuery } from "@tanstack/react-query";
 import { getExternalTodos } from "@/services/external.service";
 
 export default function Home() {
   /* ---------- Internal API ---------- */
-  const {
-    data: user,
-    isLoading: userLoading,
-    error: userError,
-  } = useUserProfile();
+
 
   /* ---------- External API ---------- */
   const {
@@ -30,7 +25,7 @@ export default function Home() {
       <Header />
 
       {/* Main Content */}
-      <main className="flex flex-1 items-center justify-center px-header-x-md py-card-y-lg">
+      <Section>
         <Card className="flex w-full max-w-3xl flex-col items-center gap-10 text-center sm:items-start sm:text-left">
           {/* Logo */}
           <Image
@@ -41,29 +36,6 @@ export default function Home() {
             priority
             className="self-center"
           />
-
-          {/* User Profile */}
-          <div className="flex flex-col gap-4">
-            <Text variant="heading">
-              Welcome{user ? `, ${user.name}` : ""}
-            </Text>
-
-            {userLoading && (
-              <Text variant="body">Loading your profile...</Text>
-            )}
-
-            {userError && (
-              <Text variant="body" className="text-red-500">
-                Failed to load profile
-              </Text>
-            )}
-
-            {user && (
-              <Text variant="body" className="max-w-md">
-                You are logged in with <strong>{user.email}</strong>.
-              </Text>
-            )}
-          </div>
 
           {/* External Todos */}
           <div className="flex w-full flex-col gap-3">
@@ -113,7 +85,7 @@ export default function Home() {
             </Button>
           </div>
         </Card>
-      </main>
+      </Section>
 
       {/* Footer */}
       <Footer

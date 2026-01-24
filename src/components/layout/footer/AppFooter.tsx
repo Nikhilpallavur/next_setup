@@ -1,4 +1,5 @@
 import { Button, Text } from "@/components/ui";
+import { PADDING } from "@/styles/common";
 import clsx from "clsx";
 
 export type FooterLink = {
@@ -31,7 +32,9 @@ export function Footer({
   return (
     <footer
       className={clsx(
-        "bg-bg-secondary text-text border-t border-border px-horizontal py-10",
+        "bg-bg-secondary text-text border-border border-t",
+        PADDING.appVerticalPadding,
+        PADDING.appHorizontalPadding,
         className
       )}
     >
@@ -94,7 +97,7 @@ export function Footer({
       </div>
 
       {/* Bottom bar */}
-      <div className="mt-10 border-t border-border pt-6">
+      <div className="border-border mt-10 border-t pt-6">
         <Text variant="caption">{copyrightText}</Text>
       </div>
     </footer>

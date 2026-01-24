@@ -20,7 +20,7 @@ export function Text<T extends ElementType = "p">({
   children,
   className,
 }: TextProps<T>) {
-  const Component = as || "p";
+  const Component = as || "span";
 
   const variants: Record<TextVariant, string> = {
     heading: "text-header-medium text-text",

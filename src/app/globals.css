@@ -4,6 +4,71 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /* ========== Custom CSS Variables ========== */
+  /* Font Families */
+  --font-poppins: "Poppins", sans-serif;
+  --font-noto-sans: "Noto Sans", sans-serif;
+
+  /* Spacing/Padding */
+  --padding-horizontal: clamp(20px, 6.43vw, 111px);
+
+  /* Font Sizes */
+  --fs-placeholder-base: 16px;
+  --fs-5rem: 80px;
+  --fs-4rem: 64px;
+  --fs-0-5-rem: clamp(0.3rem, 2vw + 0.4rem, 0.5rem);
+  --fs-1-rem: clamp(0.5rem, 2vw + 0.8rem, 1rem);
+  --fs-1-5-rem: clamp(1rem, 2vw + 1.7rem, 1.5rem);
+  --fs-2-rem: clamp(1rem, 1.5rem, 2rem);
+  --fs-3-rem: clamp(1.5rem, 2vw + 1.7rem, 3rem);
+  --fs-4-rem: clamp(3rem, 2.5rem + 1vw, 4rem);
+  --fs-5-rem: clamp(4rem, 2.5rem + 1vw, 5rem);
+  --fs-6-rem: clamp(4.5rem, 2.5rem + 1vw, 5.5rem);
+
+  --fs-header-medium: clamp(2rem, 4.68vw, 3.579rem);
+  --fs-header-normal: clamp(1.8rem, 2.8vw, 2.6875rem);
+  --fs-header-regular: clamp(1.321rem, 2.87vw, 2.6875rem);
+  --fs-header-small: clamp(1rem, 1.6vw, 1.1875rem);
+
+  --fs-subheader-normal: clamp(0.957rem, 2.11vw, 1.4275rem);
+  --fs-subheader-small: clamp(0.875rem, 1.04vw, 0.75rem);
+
+  --fs-content-text-medium: clamp(1.243rem, 2vw, 1.6335rem);
+  --fs-content-text-normal: clamp(1.1rem, 1.6vw, 1.3875rem);
+  --fs-content-text-small: clamp(0.923rem, 1.6vw, 1.1rem);
+  --fs-content-text-very-small: clamp(0.7875rem, 1.07vw, 0.8875rem);
+
+  --fs-highlight-text-normal: clamp(1.551rem, 2.87vw, 2.6875rem);
+  --fs-highlight-text-medium: clamp(2rem, 4.68vw, 3.579rem);
+
+  --fs-button-text-normal: clamp(0.925rem, 2.11vw, 1.1875rem);
+  --fs-button-text-large: clamp(1.25rem, 3.5vw, 3.2875rem);
+
+  /* Spacing Utilities */
+  --spacing-button-x-xs: clamp(10px, 1.2vw, 14px);
+  --spacing-button-x-sm: clamp(12px, 1.6vw, 18px);
+  --spacing-button-x-md: clamp(16px, 2vw, 24px);
+  --spacing-button-x-lg: clamp(20px, 2.4vw, 28px);
+  --spacing-button-x-xl: clamp(24px, 3vw, 36px);
+
+  --spacing-button-y-xs: clamp(6px, 0.8vw, 10px);
+  --spacing-button-y-sm: clamp(8px, 1.2vw, 12px);
+  --spacing-button-y-md: clamp(10px, 1.5vw, 14px);
+  --spacing-button-y-lg: clamp(12px, 1.8vw, 18px);
+  --spacing-button-y-xl: clamp(14px, 2.2vw, 22px);
+
+  --spacing-card-x-xs: clamp(12px, 2vw, 16px);
+  --spacing-card-x-sm: clamp(16px, 2.5vw, 20px);
+  --spacing-card-x-md: clamp(16px, 3vw, 32px);
+  --spacing-card-x-lg: clamp(24px, 4vw, 40px);
+  --spacing-card-x-xl: clamp(32px, 5vw, 56px);
+
+  --spacing-card-y-xs: clamp(12px, 2vw, 16px);
+  --spacing-card-y-sm: clamp(14px, 2.5vw, 20px);
+  --spacing-card-y-md: clamp(16px, 3vw, 28px);
+  --spacing-card-y-lg: clamp(24px, 4vw, 36px);
+  --spacing-card-y-xl: clamp(32px, 5vw, 48px);
 }
 
 @theme inline {
@@ -11,6 +76,70 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* ========== Font Families ========== */
+  --font-family-poppins: var(--font-poppins);
+  --font-family-noto-sans: var(--font-noto-sans);
+
+  /* ========== Font Sizes ========== */
+  --font-size-placeholder-base: var(--fs-placeholder-base);
+  --font-size-5rem: var(--fs-5rem);
+  --font-size-4rem: var(--fs-4rem);
+  --font-size-0-5-rem: var(--fs-0-5-rem);
+  --font-size-1-rem: var(--fs-1-rem);
+  --font-size-1-5-rem: var(--fs-1-5-rem);
+  --font-size-2-rem: var(--fs-2-rem);
+  --font-size-3-rem: var(--fs-3-rem);
+  --font-size-4-rem: var(--fs-4-rem);
+  --font-size-5-rem: var(--fs-5-rem);
+  --font-size-6-rem: var(--fs-6-rem);
+
+  --font-size-header-medium: var(--fs-header-medium);
+  --font-size-header-normal: var(--fs-header-normal);
+  --font-size-header-regular: var(--fs-header-regular);
+  --font-size-header-small: var(--fs-header-small);
+
+  --font-size-subheader-normal: var(--fs-subheader-normal);
+  --font-size-subheader-small: var(--fs-subheader-small);
+
+  --font-size-content-text-medium: var(--fs-content-text-medium);
+  --font-size-content-text-normal: var(--fs-content-text-normal);
+  --font-size-content-text-small: var(--fs-content-text-small);
+  --font-size-content-text-very-small: var(--fs-content-text-very-small);
+
+  --font-size-highlight-text-normal: var(--fs-highlight-text-normal);
+  --font-size-highlight-text-medium: var(--fs-highlight-text-medium);
+
+  --font-size-button-text-normal: var(--fs-button-text-normal);
+  --font-size-button-text-large: var(--fs-button-text-large);
+
+  /* ========== Spacing ========== */
+  --spacing-button-x-xs: var(--spacing-button-x-xs);
+  --spacing-button-x-sm: var(--spacing-button-x-sm);
+  --spacing-button-x-md: var(--spacing-button-x-md);
+  --spacing-button-x-lg: var(--spacing-button-x-lg);
+  --spacing-button-x-xl: var(--spacing-button-x-xl);
+
+  --spacing-button-y-xs: var(--spacing-button-y-xs);
+  --spacing-button-y-sm: var(--spacing-button-y-sm);
+  --spacing-button-y-md: var(--spacing-button-y-md);
+  --spacing-button-y-lg: var(--spacing-button-y-lg);
+  --spacing-button-y-xl: var(--spacing-button-y-xl);
+
+  --spacing-card-x-xs: var(--spacing-card-x-xs);
+  --spacing-card-x-sm: var(--spacing-card-x-sm);
+  --spacing-card-x-md: var(--spacing-card-x-md);
+  --spacing-card-x-lg: var(--spacing-card-x-lg);
+  --spacing-card-x-xl: var(--spacing-card-x-xl);
+
+  --spacing-card-y-xs: var(--spacing-card-y-xs);
+  --spacing-card-y-sm: var(--spacing-card-y-sm);
+  --spacing-card-y-md: var(--spacing-card-y-md);
+  --spacing-card-y-lg: var(--spacing-card-y-lg);
+  --spacing-card-y-xl: var(--spacing-card-y-xl);
+
+  /* ========== Padding (px-horizontal utility) ========== */
+  --padding-horizontal: var(--padding-horizontal);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -24,4 +153,37 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ========== Custom Utilities ========== */
+@layer utilities {
+  /* Horizontal padding utility */
+  .px-horizontal {
+    padding-left: var(--padding-horizontal);
+    padding-right: var(--padding-horizontal);
+  }
+
+  /* Font family utilities */
+  .font-poppins {
+    font-family: var(--font-poppins);
+  }
+
+  .font-noto-sans {
+    font-family: var(--font-noto-sans);
+  }
+
+  /* Gradient text utilities */
+  .radial-gradient {
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    background-image: radial-gradient(51.69% 50% at 48.31% 50%, #fae9c0 0%, #b2a697 100%);
+  }
+
+  .orange-gradient {
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    background-image: linear-gradient(to right, #b78050 0%, #decfb0 100%);
+  }
 }
