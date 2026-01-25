@@ -1,4 +1,4 @@
-import { apiFetch } from "@/lib/api";
+import { apiFetch } from "@/lib/auth/api";
 import type { UpdateProfilePayload, User } from "@/types/user";
 
 export function getUserProfile() {

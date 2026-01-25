@@ -2,7 +2,7 @@
 
 import { ReactNode, useState } from "react";
 import { QueryClientProvider, QueryErrorResetBoundary } from "@tanstack/react-query";
-import { queryClient as baseClient } from "@/lib/queryClient";
+import { queryClient as baseClient } from "@/lib";
 import { AppErrorBoundary } from "@/components/system/AppErrorBoundary";
 import { ReduxProvider } from "@/store/ReduxProvider";
 

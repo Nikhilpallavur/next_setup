@@ -56,12 +56,11 @@ export function Button(props: ButtonProps) {
   const base =
     "inline-flex items-center justify-center rounded-card-radius font-medium transition-all duration-200 focus:outline-none";
 
-  const variants: Record<ButtonVariant, string> = {
-    primary: "bg-accent text-white shadow-btn-shadow",
-    secondary: "bg-button text-text",
-    ghost: "bg-transparent text-text",
-  };
-
+ const variants: Record<ButtonVariant, string> = {
+  primary: "bg-(--button-bg-primary) text-(--button-text-primary) shadow-btn-shadow",
+  secondary: "bg-(--button-bg-secondary) text-(--button-text-secondary)",
+  ghost: "bg-transparent text-(--text-primary)",
+};
   const sizes: Record<ButtonSize, string> = {
     sm: "px-3 py-1.5 text-sm",
     md: "px-4 py-2 text-base",

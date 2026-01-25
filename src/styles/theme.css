@@ -2,7 +2,7 @@
    BASE (LIGHT MODE DEFAULT)
    =========================== */
 :root {
-  --bg: #fefcf6;
+  --bg: #f0eee950;
   --bg-secondary: #fef9ef;
 
   --text-primary: #000000;
@@ -11,10 +11,17 @@
   --card-bg: #ffffff;
   --border-color: #e5e5e5;
 
-  --button-bg: #22222250;
-  --button-text: #000000;
+  --button-bg-primary: #b59677;
+  --button-bg-secondary: #4f463f;
 
-  --accent: #409bf9;
+  --button-text-primary: #fff;
+  --button-text-secondary: #fff;
+
+  /* Semantic colors */
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+  --info: #3b82f6;
 }
 
 html,
@@ -30,17 +37,14 @@ body {
   :root {
     --bg: #000000;
     --bg-secondary: #030303;
-
-    --text-primary: #ffffff;
-    --text-secondary: #7f817d;
-
-    --card-bg: #030303;
+    --text-primary: #f0eee9;
+    --text-secondary: #9fa09e;
+    --card-bg: #141313;
     --border-color: #222222;
-
-    --button-bg: #22222250;
-    --button-text: #ffffff;
-
-    --accent: #52b075;
+    --button-bg-primary: #b59677;
+    --button-bg-secondary: #4f463f;
+    --button-text-primary: #fff;
+    --button-text-secondary: #fff;
   }
 }
 
@@ -50,15 +54,12 @@ body {
 .dark {
   --bg: #000000;
   --bg-secondary: #030303;
-
-  --text-primary: #ffffff;
-  --text-secondary: #7f817d;
-
-  --card-bg: #030303;
+  --text-primary: #f0eee9;
+  --text-secondary: #9fa09e;
+  --card-bg: #141313;
   --border-color: #222222;
-
-  --button-bg: #22222250;
-  --button-text: #ffffff;
-
-  --accent: #52b075;
+  --button-bg-primary: #b59677;
+  --button-bg-secondary: #4f463f;
+  --button-text-primary: #fff;
+  --button-text-secondary: #fff;
 }

@@ -38,7 +38,7 @@ export class AppErrorBoundary extends React.Component<
     }
 
     return (
-      <div className="flex min-h-screen items-center justify-center bg-bg text-text">
+      <div className="flex min-h-screen items-center justify-center bg-transparent text-text">
         <div className="w-full max-w-md space-y-4 text-center">
           <Text variant="heading">Network error</Text>
           <Text variant="body">

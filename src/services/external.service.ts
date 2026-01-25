@@ -1,4 +1,4 @@
-import { apiFetch } from "@/lib/api";
+import { apiFetch } from "@/lib/auth/api";
 
 export type Todo = {
   id: number;

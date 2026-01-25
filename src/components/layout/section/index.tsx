@@ -34,7 +34,7 @@ export function Section({
           "bg-bg-secondary text-text": background === "secondary",
           "bg-card text-text": background === "muted",
         },
-        PADDING.appVerticalPadding,
+        // PADDING.appVerticalPadding,
         PADDING.appHorizontalPadding,
         className
       )}
